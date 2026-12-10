@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RoDA-Dance</title><link rel="stylesheet" href="style.css?v=2">
+<title>RoDA-Dance</title><link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<nav><a href="#top" class="brand">RoDA-Dance</a><div><a href="#overview">Overview</a><a href="#method">Method</a><a href="#comparison">Comparison</a><a href="#results">Results</a><a href="#ablation">Ablation</a><a href="#citation">BibTeX</a></div></nav>
+<nav><a href="#top" class="brand">RoDA-Dance</a><div><a href="#overview">Overview</a><a href="#method">Method</a><a href="#comparison">Comparison</a><a href="#text-following">Text Following</a><a href="#results">Results</a><a href="#ablation">Ablation</a><a href="#citation">BibTeX</a></div></nav>
 <main id="top">
 <section class="hero shell">
 <h1>RoDA-Dance</h1>
@@ -79,6 +79,55 @@
 </div>
 </section>
 
+<section id="text-following" class="shell section" aria-labelledby="text-following-title">
+<h3 id="text-following-title">Text Following</h3>
+<p class="text-intro">From controlled, fluid movement to fast, high-energy choreography.<br>Compare the outputs for the original and edited motion instructions.</p>
+<div class="text-comparison" data-text-comparison>
+  <div class="text-video-grid">
+    <article class="text-variant">
+      <div class="text-variant-heading"><span class="text-version">Original prompt</span><h4>Controlled &amp; fluid</h4></div>
+      <div class="text-video-frame"><video playsinline muted preload="metadata" data-text-src="assets/orig_wJaBSZwBFkeJXORH_vl.mp4" aria-label="Dance generated with the original prompt"></video></div>
+      <p class="text-cue">Precision, dynamic balance, smooth transitions and rhythmic hip movements.</p>
+    </article>
+    <article class="text-variant text-variant-edited">
+      <div class="text-variant-heading"><span class="text-version">Edited prompt</span><h4>Fast &amp; high-energy</h4></div>
+      <div class="text-video-frame"><video playsinline muted preload="metadata" data-text-src="assets/textCtrl_wJaBSZwBFkeJXORH_vl.mp4" aria-label="Dance generated with the edited high-energy prompt"></video></div>
+      <p class="text-cue">Rapid spins, high jumps, vigorous arm movements and continuous large motions.</p>
+    </article>
+  </div>
+  <div class="text-playback" role="group" aria-label="Shared playback controls for both videos">
+    <div class="text-playback-actions">
+      <button type="button" class="text-play-button" data-text-play aria-label="Play both videos">Play both</button>
+      <button type="button" data-text-restart>Restart</button>
+      <label class="text-audio-label">Audio <select data-text-audio><option value="muted">Muted</option><option value="0">Original</option><option value="1">Edited</option></select></label>
+    </div>
+    <div class="text-timeline"><input type="range" data-text-progress min="0" max="1000" step="1" value="0" disabled aria-label="Seek both videos"><output data-text-time>0:00 / 0:00</output></div>
+    <p class="text-playback-status" data-text-status role="status">Shared playback and seeking for a side-by-side comparison.</p>
+  </div>
+</div>
+<details class="text-prompt-details">
+  <summary>Compare prompt edits <span>2 edited segments</span></summary>
+  <div class="text-prompt-content">
+    <p class="text-prompt-note">Motion-related excerpts from the prompts. Highlighted phrases emphasize the edited instructions.</p>
+    <div class="text-prompt-row">
+      <h4>01 &nbsp; Technical execution</h4>
+      <div class="text-prompt-grid">
+        <div><h5>Original prompt</h5><p>precision and fluidity, strong core control and dynamic balance; smooth and weighted transitions, bouncy footwork, expressive arm gestures; grounded poses and airborne extensions</p></div>
+        <div class="text-prompt-edited"><h5>Edited prompt</h5><p><mark>explodes with high-energy motion, moving very fast and vigorously;</mark> <mark>rapid spins, big jumps, forceful whole-body shakes, sharp frantic arm swings;</mark> quick, bouncy, relentless, <mark>constant large dynamic motion</mark></p></div>
+      </div>
+    </div>
+    <div class="text-prompt-row">
+      <h4>02 &nbsp; Choreography</h4>
+      <div class="text-prompt-grid">
+        <div><h5>Original prompt</h5><p>urban dance with contemporary flair, <strong>sharp isolations, fluid arm sweeps, rhythmic hip movements,</strong> expansive spatial usage, synchronized with an implied beat</p></div>
+        <div class="text-prompt-edited"><h5>Edited prompt</h5><p><mark>extremely energetic and fast: repeated high jumps, quick multiple turns, rapid running steps in place, vigorous arm pumping;</mark> covers large space with <mark>big, fast, explosive gestures, never staying still</mark></p></div>
+      </div>
+    </div>
+  </div>
+</details>
+</section>
+
+
 <section id="results" class="shell section"><h3>More Results</h3><div class="gallery video-group" data-group="results">
 <div class="video"><video loop playsinline data-src="assets/raw/S3resume5k-6000_envelope_t5_peak6/st5_sa6_011_wJWARvYHzsPzlyaz_vl.mp4"></video><span>011 wJWARvYHzsPzlyaz</span></div>
 <div class="video"><video loop playsinline data-src="assets/raw/S3resume5k-6000_envelope_t5_peak6/st5_sa6_028_wJhClLrokOFqhIgn_vl.mp4"></video><span>028 wJhClLrokOFqhIgn</span></div>
@@ -102,4 +151,4 @@
   booktitle={ICASSP},
   year={2027}
 }</pre></section>
-</main><footer><strong>RoDA-Dance</strong><span>Contact Us: wang-m26@mails.tsinghua.edu.cn</span></footer><script src="script.js"></script></body></html>
+</main><footer><strong>RoDA-Dance</strong><span>Contact Us: wang-m26@mails.tsinghua.edu.cn</span></footer><script src="script.js?v=3"></script></body></html>

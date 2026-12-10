@@ -171,3 +171,145 @@ setCase('01');
 document.querySelectorAll('[data-case]').forEach((button) => {
   button.onclick = () => setCase(button.dataset.case);
 });
+
+// Keep the text-edit example separate from the independent gallery players.
+function setupTextComparison(group) {
+  const videos = [...group.querySelectorAll('video[data-text-src]')];
+  const playButton = group.querySelector('[data-text-play]');
+  const restartButton = group.querySelector('[data-text-restart]');
+  const progress = group.querySelector('[data-text-progress]');
+  const time = group.querySelector('[data-text-time]');
+  const status = group.querySelector('[data-text-status]');
+  const audio = group.querySelector('[data-text-audio]');
+  let requestedPlaying = false;
+  let playRequest = 0;
+  let loaded = false;
+  let failed = false;
+
+  function duration() {
+    return videos.every((video) => Number.isFinite(video.duration) && video.duration > 0)
+      ? Math.min(...videos.map((video) => video.duration)) : 0;
+  }
+
+  function clock(seconds) {
+    return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+  }
+
+  function updateTimeline() {
+    const end = duration();
+    const current = Math.min(videos[0].currentTime || 0, end);
+    progress.disabled = !end || failed;
+    progress.value = end ? String(current / end * 1000) : '0';
+    progress.setAttribute('aria-valuetext', `${clock(current)} of ${clock(end)}`);
+    time.textContent = `${clock(current)} / ${clock(end)}`;
+  }
+
+  function updateButton() {
+    playButton.textContent = requestedPlaying ? 'Pause both' : 'Play both';
+    playButton.setAttribute('aria-label', requestedPlaying ? 'Pause both videos' : 'Play both videos');
+  }
+
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    videos.forEach((video) => { video.src = video.dataset.textSrc; video.load(); });
+  }
+
+  function pause() {
+    requestedPlaying = false;
+    playRequest += 1;
+    videos.forEach((video) => video.pause());
+    updateButton();
+  }
+
+  function seek(seconds) {
+    if (!duration()) return;
+    videos.forEach((video) => { video.currentTime = seconds; });
+    updateTimeline();
+  }
+
+  async function play() {
+    load();
+    if (failed) return;
+    if (duration() && videos[0].currentTime >= duration() - 0.05) seek(0);
+    requestedPlaying = true;
+    const request = ++playRequest;
+    updateButton();
+    status.textContent = 'Loading both videos…';
+    try {
+      await Promise.all(videos.map((video) => video.play()));
+      if (request !== playRequest) return;
+      status.textContent = 'Playing together. Drag the timeline to seek both videos.';
+    } catch (error) {
+      if (request !== playRequest) return;
+      pause();
+      status.textContent = 'Playback could not start. Check the video files, then try Play both again.';
+    }
+  }
+
+  playButton.addEventListener('click', () => {
+    if (requestedPlaying) {
+      pause();
+      status.textContent = 'Paused. Both videos share the same timeline.';
+    } else {
+      play();
+    }
+  });
+  restartButton.addEventListener('click', () => {
+    pause();
+    seek(0);
+    play();
+  });
+  progress.addEventListener('input', () => seek(Number(progress.value) / 1000 * duration()));
+  audio.addEventListener('change', () => {
+    videos.forEach((video, index) => { video.muted = audio.value !== String(index); });
+  });
+
+  videos.forEach((video) => {
+    video.addEventListener('loadedmetadata', updateTimeline);
+    video.addEventListener('error', () => {
+      failed = true;
+      pause();
+      updateTimeline();
+      playButton.disabled = true;
+      restartButton.disabled = true;
+      status.textContent = 'A comparison video could not be loaded. Please reload the page to retry.';
+    });
+    video.addEventListener('ended', () => {
+      pause();
+      seek(duration());
+      status.textContent = 'Comparison finished. Play both to watch again.';
+    });
+  });
+  videos[0].addEventListener('timeupdate', () => {
+    updateTimeline();
+    if (!requestedPlaying || !duration()) return;
+    if (videos[0].currentTime >= duration()) {
+      pause();
+      seek(duration());
+      status.textContent = 'Comparison finished. Play both to watch again.';
+    } else if (videos[1].readyState >= 2 && Math.abs(videos[1].currentTime - videos[0].currentTime) > 0.15) {
+      videos[1].currentTime = videos[0].currentTime;
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && requestedPlaying) {
+      pause();
+      status.textContent = 'Paused while the page is in the background.';
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        load();
+        observer.disconnect();
+      }
+    }, { rootMargin: '400px 0px' });
+    observer.observe(group);
+  } else {
+    load();
+  }
+}
+
+document.querySelectorAll('[data-text-comparison]').forEach(setupTextComparison);
