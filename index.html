@@ -31,6 +31,32 @@
 <article><h4>Challenge 2</h4><p>Music-to-dance mapping is one-to-many, while standard audio cross-attention can over-bind motion to audio and weaken pretrained video priors.</p></article>
 <article><h4>Challenge 3</h4><p>Text describes high-level semantics and choreographic intent, but text and music can compete differently across denoising stages.</p></article>
 </div>
+<div class="eval-card">
+<div class="eval-head">
+<h4>Quantitative Evaluation (8 fps Gemini-based MOS)</h4>
+<p>Five-dimension evaluation (1–5 scale, higher is better) on the CIPE-Dance test set, where RoDA-Dance achieves the highest score across all metrics.</p>
+</div>
+<div class="table-scroll">
+<table class="eval-table">
+<thead>
+<tr>
+<th>Model</th>
+<th>Music-Dance Alignment</th>
+<th>Motion Choreography</th>
+<th>Visual Quality</th>
+<th>Text Following (Motion / Appearance)</th>
+<th>Overall Preference</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>X-Dancer</td><td>1.41</td><td>1.46</td><td>2.35</td><td>1.47 / 3.84</td><td>1.68</td></tr>
+<tr><td>MusicInfuser (T2V)</td><td>3.54</td><td>3.46</td><td>2.59</td><td>3.42 / 1.72</td><td>2.56</td></tr>
+<tr><td>OmniDance</td><td>3.40</td><td>3.49</td><td>3.80</td><td>4.00 / 4.69</td><td>3.61</td></tr>
+<tr class="row-ours"><td>RoDA-Dance (Ours)</td><td>4.10</td><td>4.07</td><td>4.35</td><td>4.42 / 4.76</td><td>4.27</td></tr>
+</tbody>
+</table>
+</div>
+</div>
 </section>
 
 <section id="method" class="shell section"><h3>Method</h3>

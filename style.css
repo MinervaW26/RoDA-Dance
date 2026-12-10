@@ -199,6 +199,66 @@ nav a:hover,nav a:focus-visible{color:var(--accent)}
   margin:0 0 12px;
 }
 .info-grid p{font-size:14px;line-height:1.58;color:#3e4545;margin:0}
+.eval-card{
+  max-width:960px;
+  margin:0 auto;
+  background:var(--surface);
+  border:1px solid rgba(17,17,17,.09);
+  border-top:3px solid var(--accent);
+  border-radius:var(--radius);
+  box-shadow:0 16px 38px rgba(20,24,24,.06);
+  padding:22px 24px 20px;
+}
+.eval-head{margin-bottom:16px}
+.eval-head h4{
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--accent);
+  margin:0 0 6px;
+}
+.eval-head p{
+  font-size:14px;
+  line-height:1.55;
+  color:#3e4545;
+  margin:0;
+}
+.table-scroll{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.eval-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+}
+.eval-table th,.eval-table td{
+  padding:11px 12px;
+  text-align:center;
+  border-bottom:1px solid rgba(17,17,17,.08);
+}
+.eval-table td{white-space:nowrap}
+.eval-table th:first-child,.eval-table td:first-child{
+  text-align:left;
+  padding-left:14px;
+}
+.eval-table thead th{
+  background:var(--accent-soft);
+  color:#263a82;
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1.35;
+  border-top:1px solid rgba(64,96,176,.22);
+  border-bottom:1px solid rgba(64,96,176,.22);
+}
+.eval-table tbody tr:last-child td{border-bottom:0}
+.eval-table tbody tr.row-ours{
+  background:rgba(64,96,176,.07);
+  font-weight:700;
+  color:var(--ink);
+}
+.eval-table tbody tr.row-ours td:first-child{color:#263a82}
 .compare{
   display:grid;
   grid-template-columns:repeat(4,1fr);
